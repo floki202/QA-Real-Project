@@ -1,0 +1,280 @@
+{
+	"id": "1554b234-53a9-42e6-a7e3-b3801067cc53",
+	"name": "QA Real project-login API",
+	"timestamp": "2026-08-06T18:43:52.652Z",
+	"collection_id": "43148784-048a475f-82d2-4063-b47d-8db0c8ca8ed5",
+	"folder_id": 0,
+	"environment_id": "0",
+	"totalPass": 18,
+	"delay": 0,
+	"persist": true,
+	"status": "finished",
+	"startedAt": "2026-08-06T18:43:49.398Z",
+	"totalFail": 0,
+	"results": [
+		{
+			"id": "fe5c5311-c0ed-4572-a044-b39954836fc0",
+			"name": "API_LOGIN_001-valid login",
+			"url": "https://dummyjson.com/auth/login",
+			"time": 498,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Response contains access token": true,
+				"Returned username is emilys": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response contains access token": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Returned username is emilys": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				498
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Response contains access token": true,
+					"Returned username is emilys": true
+				}
+			]
+		},
+		{
+			"id": "bb34b122-f3d3-44d0-a816-6f2476c15098",
+			"name": "API_LOGIN_002 - Wrong Password",
+			"url": "https://dummyjson.com/auth/login",
+			"time": 83,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Status code is 400": true,
+				"Error message is Invalid credentials": true,
+				"Response does not contain access token": true
+			},
+			"testPassFailCounts": {
+				"Status code is 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Error message is Invalid credentials": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response does not contain access token": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				83
+			],
+			"allTests": [
+				{
+					"Status code is 400": true,
+					"Error message is Invalid credentials": true,
+					"Response does not contain access token": true
+				}
+			]
+		},
+		{
+			"id": "50ce8d3b-bada-43c9-bda3-4320e2da04c4",
+			"name": "API_LOGIN_003 - Missing Password",
+			"url": "https://dummyjson.com/auth/login",
+			"time": 138,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Status code is 400": true,
+				"Required credentials message is returned": true,
+				"Response does not contain access token": true
+			},
+			"testPassFailCounts": {
+				"Status code is 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Required credentials message is returned": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response does not contain access token": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				138
+			],
+			"allTests": [
+				{
+					"Status code is 400": true,
+					"Required credentials message is returned": true,
+					"Response does not contain access token": true
+				}
+			]
+		},
+		{
+			"id": "c33cb961-b6fe-4a4e-9a5c-4c567323dc7f",
+			"name": "API_LOGIN_004 - Missing Username",
+			"url": "https://dummyjson.com/auth/login",
+			"time": 182,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Status code is 400": true,
+				"Required credentials message is returned": true,
+				"Response does not contain access token": true
+			},
+			"testPassFailCounts": {
+				"Status code is 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Required credentials message is returned": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response does not contain access token": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				182
+			],
+			"allTests": [
+				{
+					"Status code is 400": true,
+					"Required credentials message is returned": true,
+					"Response does not contain access token": true
+				}
+			]
+		},
+		{
+			"id": "5dd074a2-c9a1-437d-a84a-f520b62e306c",
+			"name": "API_LOGIN_005 - Empty Username",
+			"url": "https://dummyjson.com/auth/login",
+			"time": 156,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Status code is 400": true,
+				"Required credentials message is returned": true,
+				"Response does not contain access token": true
+			},
+			"testPassFailCounts": {
+				"Status code is 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Required credentials message is returned": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response does not contain access token": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				156
+			],
+			"allTests": [
+				{
+					"Status code is 400": true,
+					"Required credentials message is returned": true,
+					"Response does not contain access token": true
+				}
+			]
+		},
+		{
+			"id": "8e8c5689-9b6d-410f-99a7-8aefa81dd8fc",
+			"name": "API_LOGIN_006 - Empty Password",
+			"url": "https://dummyjson.com/auth/login",
+			"time": 183,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Status code is 400": true,
+				"Required credentials message is returned": true,
+				"Response does not contain access token": true
+			},
+			"testPassFailCounts": {
+				"Status code is 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Required credentials message is returned": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response does not contain access token": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				183
+			],
+			"allTests": [
+				{
+					"Status code is 400": true,
+					"Required credentials message is returned": true,
+					"Response does not contain access token": true
+				}
+			]
+		}
+	],
+	"count": 1,
+	"totalTime": 1240,
+	"collection": {
+		"requests": [
+			{
+				"id": "fe5c5311-c0ed-4572-a044-b39954836fc0",
+				"method": "POST"
+			},
+			{
+				"id": "bb34b122-f3d3-44d0-a816-6f2476c15098",
+				"method": "POST"
+			},
+			{
+				"id": "50ce8d3b-bada-43c9-bda3-4320e2da04c4",
+				"method": "POST"
+			},
+			{
+				"id": "c33cb961-b6fe-4a4e-9a5c-4c567323dc7f",
+				"method": "POST"
+			},
+			{
+				"id": "5dd074a2-c9a1-437d-a84a-f520b62e306c",
+				"method": "POST"
+			},
+			{
+				"id": "8e8c5689-9b6d-410f-99a7-8aefa81dd8fc",
+				"method": "POST"
+			}
+		]
+	}
+}
