@@ -15,6 +15,7 @@ The following testing activities were completed:
 - Database execution report
 - Test coverage matrix
 - QA execution summary
+- Azure DevOps manual execution using Test Plan 42 and Suite 44
 
 ## Execution Result
 
@@ -22,6 +23,7 @@ The following testing activities were completed:
 |---|---:|---:|---:|---:|---:|
 | API Testing | 6 | 6 | 0 | 0 | 0 |
 | Database Validation | 5 | 5 | 0 | 0 | 0 |
+| Azure Manual Testing | 7 | 6 | 1 | 0 | 0 |
 
 ## Coverage Result
 
@@ -39,19 +41,19 @@ The following testing activities were completed:
 - Failed login attempts did not return an access token.
 - Database validation confirmed active, inactive, and locked user statuses.
 - LastLoginDate update was validated for the active user through SQL simulation.
-- Inactive and locked users were validated in the database, but direct API/UI login validation still requires proper test accounts.
+- Locked-user login was directly executed through Azure DevOps and failed: the locked-out user accessed the inventory page.
+- Bug 51 is Severity 1 - Critical, Priority 1, State New, and has not yet been retested.
 - Validation messages for missing or empty fields are generic and could be improved.
 
 ## Open / Pending Items
 
-1. Provide inactive and locked test users for direct API/UI validation.
+1. Fix Bug 51 and retest TC_LOGIN_007.
 2. Confirm LastLoginDate update through the real backend login flow.
 3. Improve validation messages for missing username and missing password.
 4. Ensure password values are securely hashed in real environments.
 
 ## QA Decision
 
-Conditional Sign-off.
+Not ready for full QA sign-off.
 
-The LOGIN-101 feature is acceptable for the tested scope.  
-Full sign-off can be provided after inactive and locked user behavior is directly validated through API/UI using proper test accounts.
+The API and database layers retain their documented passing results. The Azure manual suite completed with 6 Passed and 1 Failed, and the failed locked-user scenario produced Critical Bug 51. Full sign-off can be reconsidered only after the defect is fixed and TC_LOGIN_007 passes retest.

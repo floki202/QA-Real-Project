@@ -16,7 +16,7 @@ Ahmed Rashad
 Sprint 1 - Authentication Module
 
 ## Test Status
-Completed
+Failed - Critical defect requires fix and retest
 
 ---
 
@@ -45,6 +45,7 @@ The following testing activities were completed:
 - SQL validation query documentation
 - Database test execution report
 - Test coverage mapping
+- Azure DevOps manual execution for Test Plan 42 / Suite 44
 
 ---
 
@@ -71,6 +72,9 @@ The following testing activities were completed:
 | SQL Validation Queries | 05-SQL-Queries/Login-DB-Validation-Queries.sql |
 | API Execution Report | 08-Test-Reports/Login-API-Test-Execution-Report.md |
 | DB Execution Report | 08-Test-Reports/Login-DB-Test-Execution-Report.md |
+| Azure Manual Execution Report | 08-Test-Reports/LOGIN-101-Manual-Test-Execution-Report.md |
+| Requirements Traceability Matrix | 02-Test-Cases/LOGIN-101-Requirements-Traceability-Matrix.md |
+| Azure Bug 51 Report | 03-Bug-Reports/BUG-51-LOGIN-101-Locked-Out-User-Login.md |
 
 ---
 
@@ -109,6 +113,16 @@ Database validation verified:
 
 ---
 
+## Azure DevOps Manual Testing Summary
+
+| Total Executed | Passed | Failed | Blocked | Not Run |
+|---:|---:|---:|---:|---:|
+| 7 | 6 | 1 | 0 | 0 |
+
+The latest execution used Test Plan 42, Suite 44, and the Windows 10 configuration. Test Cases 41, 45, 46, 47, 48, and 49 Passed. Test Case 50, `TC_LOGIN_007 - Locked user cannot log in`, Failed because the locked-out user could log in and access the inventory page.
+
+---
+
 ## Coverage Summary
 
 | Coverage Type | Total |
@@ -125,22 +139,21 @@ Database validation verified:
 The following items are partially covered:
 
 1. Inactive user login prevention
-2. Locked user login prevention
 
 Reason:
 
-Database validation confirmed that inactive and locked users exist with the correct account statuses.  
-However, direct API/UI execution for inactive and locked users still requires valid test accounts connected to the actual login endpoint.
+Database validation confirmed that inactive and locked users exist with the correct account statuses. Direct UI execution for an inactive user still requires a suitable inactive account. Locked-user behavior is no longer pending: it was directly executed through Azure DevOps and failed, producing Critical Bug 51.
 
 ---
 
 ## Bugs / Issues
 
-One bug report was documented during the login testing cycle:
+Two bug reports are now documented across the local and Azure testing layers:
 
 | Bug ID | Title | Severity | Status |
 |---|---|---|---|
 | BUG-LOGIN-001 | Invalid Email Format | Medium | Documented |
+| 51 | LOGIN-101: Locked-out user can log in and access the inventory page | 1 - Critical | New |
 
 ---
 
@@ -152,7 +165,7 @@ One bug report was documented during the login testing cycle:
 4. SQL validation confirmed correct user account statuses.
 5. LastLoginDate behavior was validated through database simulation.
 6. More specific validation messages would improve user and API clarity.
-7. Inactive and locked user login behavior should be tested directly when suitable test accounts are available.
+7. Locked-user behavior was directly tested and failed. Bug 51 is New and has not yet been retested.
 
 ---
 
@@ -161,7 +174,8 @@ One bug report was documented during the login testing cycle:
 | Risk | Impact | Recommendation |
 |---|---|---|
 | Generic validation messages | Medium | Improve error messages for missing username or password |
-| Inactive/locked login not directly tested through API | Medium | Provide test accounts for inactive and locked users |
+| Locked user can access inventory | Critical | Fix Bug 51 and retest TC_LOGIN_007 |
+| Inactive login not directly tested through UI | Medium | Provide a suitable inactive test account |
 | Password stored as plain text in training DB | High in real systems | Use password hashing in real applications |
 | LastLoginDate was simulated in SQL | Low for training | Validate through real backend behavior in real projects |
 
@@ -169,22 +183,21 @@ One bug report was documented during the login testing cycle:
 
 ## QA Sign-off Decision
 
-Status: Conditional Sign-off
+Status: Not ready for full QA sign-off
 
 Reason:
 
-The LOGIN-101 feature passed the executed API and database validation tests.  
-However, inactive and locked user login behavior still needs direct API/UI validation when proper test accounts are available.
+The API and database layers passed their documented checks. Azure DevOps manual execution completed with 6 Passed and 1 Failed. Critical Bug 51 remains New and has not yet been retested.
 
 ---
 
 ## Final Recommendation
 
-LOGIN-101 can be considered acceptable for the tested scope.
+LOGIN-101 cannot receive full QA sign-off while Critical Bug 51 remains unresolved.
 
 Before full production release, the team should:
 
-1. Provide inactive and locked test users for direct login validation.
+1. Fix Bug 51 and retest TC_LOGIN_007.
 2. Improve validation messages for missing and empty fields.
 3. Confirm LastLoginDate update through the real backend service.
 4. Ensure passwords are securely hashed in the real database.

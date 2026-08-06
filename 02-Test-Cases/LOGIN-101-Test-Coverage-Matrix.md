@@ -9,6 +9,31 @@ User Login
 ## Related Requirement
 LOGIN-101 - User Login
 
+## Azure DevOps Test Management Baseline
+
+- User Story: 32 - LOGIN-101 - User Login
+- Test Plan: 42 - QA Real Project Team_Stories_QA Real Project
+- Test Suite: 44 - 32 : LOGIN-101 - User Login
+- Configuration: Windows 10
+- Latest manual result: 7 executed, 6 Passed, 1 Failed
+
+Azure DevOps User Story 32 contains ten acceptance criteria. The existing local 12-criterion matrix below retains the additional API token and database `LastLoginDate` coverage as a separate testing layer.
+
+## Azure Manual Coverage and Outcomes
+
+| Azure AC | Azure Test Case | Manual Outcome | Related Defect |
+|---|---|---|---|
+| AC1 - Valid active-user login | 41 - TC_LOGIN_001 | Passed | None |
+| AC2 - Wrong password rejected | 45 - TC_LOGIN_002 | Passed | None |
+| AC3 - Missing username rejected | 46 - TC_LOGIN_003 | Passed | None |
+| AC4 - Missing password rejected | 47 - TC_LOGIN_004 | Passed | None |
+| AC5 - Empty username rejected | 48 - TC_LOGIN_005 | Passed | None |
+| AC6 - Empty password rejected | 49 - TC_LOGIN_006 | Passed | None |
+| AC7 - Locked user rejected | 50 - TC_LOGIN_007 | Failed | Bug 51 |
+| AC8 - Proper failed-login message | 45-50 | Mixed; TC50 Failed | Bug 51 |
+| AC9 - Successful redirect | 41 - TC_LOGIN_001 | Passed | None |
+| AC10 - No redirect after failed login | 45-50 | Mixed; TC50 Failed | Bug 51 |
+
 ## Purpose
 
 This document maps the LOGIN-101 acceptance criteria to the related manual, API, database, and reporting artifacts.
@@ -45,7 +70,7 @@ The purpose is to ensure that all login requirements are covered by testing acti
 
 1. API testing covered valid login, invalid password, missing fields, and empty fields.
 2. Database validation covered user existence, account status, and LastLoginDate behavior.
-3. Inactive and locked user login prevention is partially covered because database status was validated, but API/UI behavior for those users still needs direct execution.
+3. Locked-user UI behavior was directly executed through Azure DevOps Test Management and failed. Bug 51 was created with Severity 1 - Critical, Priority 1, and State New.
 4. LastLoginDate update was simulated through SQL for training purposes.
 5. Future automation should focus on high-value regression scenarios such as valid login, invalid login, and empty field validation.
 
@@ -53,4 +78,4 @@ The purpose is to ensure that all login requirements are covered by testing acti
 
 The LOGIN-101 feature has strong test coverage across API and database validation.
 
-Additional direct UI/API tests should be added for inactive and locked users if the environment provides valid test accounts for those statuses.
+Fix Bug 51 and retest TC_LOGIN_007. Retest has not yet been performed. Inactive-user behavior remains separate from the locked-user scenario and should be tested directly when a suitable inactive account is available.
