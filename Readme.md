@@ -1,81 +1,86 @@
 # QA Real Project
 
-This is a practical end-to-end QA portfolio project designed to simulate a real software testing workflow from requirement analysis through test execution, defect reporting, API testing, database validation, and automation.
+## Project Overview
+
+A practical end-to-end Software Quality Assurance portfolio project designed to simulate real-world software testing workflows, from requirement analysis and test design to test execution, defect management, API testing, database validation, automation, and QA reporting.
 
 ## Project Scope
 
-The current implemented feature is:
+| User Story | Feature | Current Status |
+|---|---|---|
+| LOGIN-101 | User Login | Testing completed; defect resolution pending |
+| RESET-101 | Reset Password | Manual testing documented; further testing pending |
 
-**LOGIN-101 - User Login**
+## Project Objectives
 
-The project covers the complete QA lifecycle for this user story, including:
+- Apply practical software testing methodologies.
+- Identify requirement gaps through static testing.
+- Design positive, negative, and boundary test scenarios.
+- Execute manual and automated tests.
+- Investigate failures and document defects.
+- Maintain requirements traceability.
+- Validate API responses and database records.
+- Provide evidence-based QA release recommendations.
+- Maintain professional QA documentation using Git and GitHub.
 
-- Requirement Analysis
-- Acceptance Criteria Review
-- Manual Test Scenario Design
-- Manual Test Case Design
-- Azure DevOps Test Management
-- Manual Test Execution
-- Defect Reporting
-- Requirements Traceability
-- API Testing with Postman
-- SQL Database Validation
-- Automation Testing with Playwright
-- QA Execution Summary
-- QA Sign-off Decision
-- Git and GitHub Version Control
+## Tools and Technologies
 
-## Project Goal
+| Tool | Purpose |
+|---|---|
+| Azure DevOps | Requirements, test management, and defect tracking |
+| Postman | API testing and automated assertions |
+| SQL Server | Database validation |
+| SSMS | SQL query execution |
+| Playwright | UI automation and cross-browser testing |
+| Node.js | Local training test environment |
+| Express.js | Local web application and API |
+| Visual Studio Code | Code and documentation management |
+| Git | Version control |
+| GitHub | Portfolio and artifact management |
 
-The goal of this project is to practice real QA activities step by step and build practical experience similar to working in a real software team.
+## QA Workflow
 
-The project focuses not only on writing test cases, but also on understanding why each test is created, how it is executed, how failures are analyzed, and how test evidence is documented.
+Requirement Analysis → Static Testing → Acceptance Criteria Review → Test Design → Test Execution → Defect Reporting → Confirmation Testing → Regression Testing → API Testing → Database Validation → Automation → QA Reporting → Release Recommendation
 
-## Tools Used
+---
 
-- Azure DevOps
-- Git & GitHub
-- Visual Studio Code
-- Postman
-- SQL Server Management Studio
-- SQL
-- Playwright
+# LOGIN-101 — User Login
 
-## LOGIN-101 Manual Testing Results
+## Manual Testing Results
 
-- Total Test Cases Executed: 7
-- Passed: 6
-- Failed: 1
-- Blocked: 0
-- Not Run: 0
+| Metric | Result |
+|---|---:|
+| Executed | 7 |
+| Passed | 6 |
+| Failed | 1 |
+| Blocked | 0 |
+| Not Run | 0 |
 
-### Failed Test Case
+### Identified Defect
 
-**TC_LOGIN_007 - Locked user cannot log in**
+**Bug 51 — Locked-out user can log in and access the inventory page**
+
+Related test case: `TC_LOGIN_007`
 
 Expected behavior:
 
 - Locked user authentication should be rejected.
 - A locked-account error should be displayed.
-- The user should not access the inventory page.
+- Access to the inventory page should be prevented.
 
 Actual behavior:
 
 - The locked-out user was able to log in.
 - The inventory page was accessible.
 
-This resulted in:
+Defect details:
 
-**Bug 51 - LOGIN-101: Locked-out user can log in and access the inventory page**
-
-- Severity: 1 - Critical
+- Severity: 1 — Critical
 - Priority: 1
-- State: New
-- Retest Status: Not yet performed
+- Recorded State: New
+- Retest Status: Pending
 
-## API Testing Results
-
-Postman was used to test the Login API with positive and negative scenarios.
+## API Testing — Postman
 
 Covered scenarios:
 
@@ -86,36 +91,32 @@ Covered scenarios:
 - Empty Username
 - Empty Password
 
-Collection Runner result:
+Execution results:
 
-- Requests: 6
-- Automated Assertions: 18
-- Passed: 18
-- Failed: 0
+| Metric | Result |
+|---|---:|
+| Requests | 6 |
+| Assertions | 18 |
+| Passed | 18 |
+| Failed | 0 |
 
 ## Database Validation
 
-SQL Server was used to validate login-related user data.
-
-Validation included:
+SQL Server was used to validate login-related test data, including:
 
 - User existence
 - Account status
 - Last login information
 
-Example validation user:
+Example test user: `emilys`
 
-`emilys`
-
-Database validation queries are stored in:
+Database validation queries:
 
 `05-SQL-Queries/Login-DB-Validation-Queries.sql`
 
-## Playwright Automation Results
+## UI Automation — Playwright
 
-Login scenarios were automated using Playwright.
-
-Covered scenarios:
+Automated scenarios:
 
 - Open Login Page
 - Valid Login
@@ -124,68 +125,215 @@ Covered scenarios:
 - Empty Password
 - Locked User Login
 
-Tests were executed across:
+Supported browser projects:
 
 - Chromium
 - Firefox
 - WebKit
 
-Execution result:
+Execution results:
 
-- Total Automated Tests: 18
-- Passed: 18
-- Failed: 0
+| Metric | Result |
+|---|---:|
+| Automated Tests | 18 |
+| Passed | 18 |
+| Failed | 0 |
 
-## Current LOGIN-101 Status
+### Test Result Interpretation
 
-- Manual Execution: 7 executed, 6 Passed, 1 Failed
-- API Automation: 18 Passed
-- Playwright Automation: 18 Passed
-- Open Defect: Bug 51
-- Severity: Critical
-- Priority: 1
-- State: New
-- Retest: Pending
+The recorded automation execution passed all automated tests. However, the earlier manual execution identified Bug 51.
 
-### QA Decision
+The automation results alone do not establish that Bug 51 has been resolved. Dedicated confirmation testing and investigation of the different execution results are required.
 
-LOGIN-101 is **not ready for full QA sign-off** while Bug 51 remains unresolved.
+## LOGIN-101 QA Decision
 
-Bug 51 must be fixed and `TC_LOGIN_007` must pass retesting before release consideration.
+**Not ready for full QA sign-off.**
 
-## Project Artifacts
+Bug 51 requires resolution, confirmation testing, and appropriate regression testing before release consideration.
 
-### Requirements and Traceability
+---
+
+# RESET-101 — Reset Password
+
+## Feature Overview
+
+The Reset Password feature allows registered users to recover access to their accounts through a password reset link.
+
+The feature is tested using a dedicated local training application.
+
+## Requirement Coverage
+
+Testing activities address the following areas:
+
+- Account eligibility
+- Password reset requests
+- Generic response messages
+- Reset link validity
+- Reset link expiration
+- Single-use reset links
+- Previous link invalidation
+- Password validation
+- Password confirmation
+- Authentication after password reset
+- Session invalidation
+- Post-reset navigation
+
+## Manual Testing
+
+Manual testing activities include:
+
+- Requirement analysis and clarification
+- Requirement baseline documentation
+- Test coverage mapping
+- Positive and negative testing
+- Test execution
+- Actual versus expected result comparison
+- Defect reporting
+- Test evidence documentation
+
+Detailed execution results are documented in:
+
+`08-Test-Reports/RESET-101-Manual-Test-Execution-Report.md`
+
+## Identified Defect
+
+**Bug 69 — Missing Login Redirect After Successful Password Reset**
+
+Expected behavior:
+
+The user should be redirected to the login page after successfully resetting the password.
+
+Actual behavior:
+
+The application displays a successful password change message with a manual Go to Login link instead of automatically redirecting the user.
+
+Defect documentation:
+
+`03-Bug-Reports/BUG-69-RESET-101-Missing-Login-Redirect.md`
+
+Resolution and confirmation testing have not been established in the current documentation.
+
+## Local Test Environment
+
+A dedicated Node.js and Express.js training application is included to support practical testing of the Reset Password workflow.
+
+The environment provides:
+
+- Forgot Password page
+- Simulated email mailbox
+- Password reset links
+- Password validation
+- Login page
+- Dashboard
+- Session management
+- Reset Password API endpoints
+
+### Environment Setup
+
+Prerequisites:
+
+- Node.js
+- npm
+- Git
+
+Clone the repository:
+
+```bash
+git clone https://github.com/floki202/QA-Real-Project.git
+```
+
+Navigate to the test environment:
+
+```bash
+cd QA-Real-Project/07-Reset-Password-Test-Environment
+```
+
+Install dependencies:
+
+```bash
+npm ci
+```
+
+Start the application:
+
+```bash
+node server.js
+```
+
+Open the application:
+
+`http://localhost:3000/forgot-password`
+
+### Environment Disclaimer
+
+This application is designed exclusively for local QA training and portfolio demonstration. It uses simulated test data and email functionality and is not intended for production deployment.
+
+## RESET-101 Testing Status
+
+| Testing Activity | Status |
+|---|---|
+| Requirement Analysis | Completed |
+| Requirement Baseline | Documented |
+| Test Coverage Matrix | Documented |
+| Manual Testing | Documented |
+| Defect Reporting | Documented |
+| Local Test Environment | Available |
+| API Testing | Pending |
+| Database Validation | Pending |
+| Playwright Automation | Pending |
+| Confirmation Testing | Pending |
+| Final QA Sign-off | Pending |
+
+## RESET-101 QA Decision
+
+**Final QA sign-off is pending.**
+
+Further testing, defect resolution, confirmation testing, and regression testing are required before a final release recommendation can be provided.
+
+---
+
+# Project Artifacts
+
+## Requirements
 
 - `01-Requirements/LOGIN-101-Jira-Story.md`
-- `02-Test-Cases/LOGIN-101-Requirements-Traceability-Matrix.md`
-- `02-Test-Cases/LOGIN-101-Test-Coverage-Matrix.md`
+- `01-Requirements/RESET-101-Requirement-Baseline.md`
 
-### Manual Test Design
+## Test Design and Traceability
 
 - `02-Test-Cases/login-test-cases.md`
 - `02-Test-Cases/login-test-scenarios.md`
+- `02-Test-Cases/LOGIN-101-Requirements-Traceability-Matrix.md`
+- `02-Test-Cases/LOGIN-101-Test-Coverage-Matrix.md`
+- `02-Test-Cases/RESET-101-Test-Coverage-Matrix.md`
 
-### API Testing
+## Bug Reports
+
+- `03-Bug-Reports/BUG-LOGIN-001-Invalid-Email-Format.md`
+- `03-Bug-Reports/BUG-51-LOGIN-101-Locked-Out-User-Login.md`
+- `03-Bug-Reports/BUG-69-RESET-101-Missing-Login-Redirect.md`
+
+## API Testing
 
 - `04-Postman-API/Login-API-Test-Cases.md`
 - `04-Postman-API/QA Real project-login API.postman_collection.json`
 - `04-Postman-API/QA Real project-login API.postman_test_run.json`
 
-### Database Testing
+## Database Testing
 
 - `05-SQL-Queries/Login-DB-Validation-Queries.sql`
 
-### Automation
+## Automation Testing
 
 - `06-Automation-Playwright/tests/login.spec.js`
 
-### Bug Reports
+## Reset Password Test Environment
 
-- `03-Bug-Reports/BUG-LOGIN-001-Invalid-Email-Format.md`
-- `03-Bug-Reports/BUG-51-LOGIN-101-Locked-Out-User-Login.md`
+- `07-Reset-Password-Test-Environment/server.js`
+- `07-Reset-Password-Test-Environment/package.json`
+- `07-Reset-Password-Test-Environment/package-lock.json`
 
-### Test Reports
+## Test Reports
 
 - `08-Test-Reports/LOGIN-101-Manual-Test-Execution-Report.md`
 - `08-Test-Reports/Login-API-Test-Execution-Report.md`
@@ -193,3 +341,22 @@ Bug 51 must be fixed and `TC_LOGIN_007` must pass retesting before release consi
 - `08-Test-Reports/Login-Playwright-Automation-Execution-Report.md`
 - `08-Test-Reports/LOGIN-101-QA-Execution-Summary.md`
 - `08-Test-Reports/LOGIN-101-QA-Signoff-Comment.md`
+- `08-Test-Reports/RESET-101-Manual-Test-Execution-Report.md`
+
+---
+
+## Quality Assurance Principles
+
+- Never assume undocumented requirements.
+- Compare actual results against expected behavior.
+- Investigate failures before reporting defects.
+- Maintain traceability between requirements, tests, and defects.
+- Distinguish confirmation testing from regression testing.
+- Report actual execution results without hiding failures.
+- Make release recommendations based on documented evidence and product risk.
+
+## Project Status
+
+**Active — Under Continuous Development**
+
+Additional user stories and testing activities will be added as the portfolio evolves.
