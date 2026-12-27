@@ -1,0 +1,22 @@
+# Node.js dependencies
+node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Playwright generated files
+playwright-report/
+test-results/
+playwright/.cache/
+playwright/.auth/
+
+# Logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
